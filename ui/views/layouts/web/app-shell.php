@@ -12,13 +12,6 @@
 
     <meta name="author" content="Tatiana Kim">
 
-    <!-- <meta name="description" -->
-    <!--     content="Capture ideas, organize your thoughts, and manage tasks effortlessly with Noteflow — a modern note-taking app designed for productivity and simplicity."> -->
-    <!---->
-    <!-- <!-- Keywords --> -->
-    <!-- <meta name="keywords" -->
-    <!--     content="note-taking app, digital notebook, productivity tool, task management, personal notes, organized writing, idea capture, markdown notes, fast note app, distraction-free writing"> -->
-
     <!-- Robots -->
     <meta name="robots" content="index, follow">
 
