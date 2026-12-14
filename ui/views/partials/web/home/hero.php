@@ -26,7 +26,7 @@ $is_shown = promo_banner_state();
                 'sizes'    => 'mb',
                 'alt' => 'Three bells with violet flowers on the background',
                 'path'     => '/assets/images/pages/home/promo/promo',
-                'prt_class' => 'max-w-80 lg:max-w-105 shrink-0 self-start lg:mr-4',
+                'prt_class' => 'max-w-80 lg:max-w-105 w-full shrink-0 self-start lg:mr-4 aspect-5/3',
                 'img_class' => 'size-full object-contain!',
             ]) ?>
 
