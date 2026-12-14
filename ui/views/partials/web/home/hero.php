@@ -1,6 +1,7 @@
 <?php
 
 use Enums\GameType;
+use Enums\PlanSlug;
 
 $hive = \Base::instance();
 
@@ -10,12 +11,41 @@ extract(component_props(
     props: get_defined_vars(),
 ));
 
+$is_shown = promo_banner_state();
 ?>
 
 <?php slot('components/web/layout/hero', [
     'class' => "bg-[url('/assets/images/pages/home/hero/hero-bg.webp')] bg-violet-100/75 bg-cover bg-center overflow-x-clip"
 ]); ?>
 <section class='space-y-8 md:space-y-12'>
+
+    <?php if ($is_shown) : ?>
+
+        <div class='mb-(--spacing-y) border-2 border-primary rounded-lg relative bg-white/40 lg:flex'>
+            <?= component('shared/ui/image', [
+                'sizes'    => 'mb',
+                'alt' => 'Three bells with violet flowers on the background',
+                'path'     => '/assets/images/pages/home/promo/promo',
+                'prt_class' => 'max-w-80 lg:max-w-105 shrink-0 self-start lg:mr-4',
+                'img_class' => 'size-full object-contain!',
+            ]) ?>
+
+            <div class='p-4 md:p-6'>
+                <p class='text-2xl md:text-3xl text-primary uppercase mb-[1em] lg:text-4xl font-extrabold'><?= $hive->get("web.новогодний_разбор") ?></p>
+                <p><?= $hive->get("web.хотите_узнать_какие_события_готовит_наступающий_год") ?></p>
+                <p><?= $hive->get("web.мы_подготовили_программу_с_символическими_предсказаниями_новогодними_традициями_и_ритуалами_на_исполнение_желаний") ?></p>
+                <?= component('web/ui/button', [
+                    'variant' => 'accent',
+                    'slot' => $hive->get("web.предзапись"),
+                    'href' => $hive->alias("plans_show", ['slug' => PlanSlug::PERSONAL->value]),
+                    'class' => 'w-fit mb-[0.75em] mt-[1.5em]'
+                ]) ?>
+            </div>
+
+            <div class='size-20 rounded-full bg-primary text-white absolute right-0 bottom-0 sm:top-0 sm:-translate-y-1/4  translate-y-1/4 translate-x-1/4 flex items-center justify-center text-2xl font-extrabold'>-20%</div>
+        </div>
+    <?php endif; ?>
+
     <h1 class='mb-2'><?= $hive->get("web.ответ_ближе_чем_кажется") ?> </h1>
 
     <div class='text-center text-balance sm:hidden md:block max-w-lg mx-auto isolate z-1'>

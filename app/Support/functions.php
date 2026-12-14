@@ -679,6 +679,30 @@ function parse_game_links()
     return $map;
 }
 
+function promo_banner_state()
+{
+    $cache = Cache::instance();
+    if ($cache->exists(CacheKey::PROMO_BANNER->value)) {
+        return $cache->get(CacheKey::PROMO_BANNER->value);
+    }
+    $content = file_get_contents(APP_DIR . '/ui/data/models/promo-banner.txt');
+
+    if (empty($content)) {
+        throw new Error("Error reading promo-banner.txt file");
+    }
+
+    $value = null;
+
+    if (str_contains($content, "true")) {
+        $value = true;
+    } else {
+        $value = false;
+    }
+
+    $cache->set(CacheKey::PROMO_BANNER->value, $value, 60 * 60 * 60);
+    return $value;
+}
+
 function next_game_route()
 {
     $current_route = \Base::instance()->PATH;

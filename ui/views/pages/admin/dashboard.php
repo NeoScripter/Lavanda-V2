@@ -24,39 +24,53 @@ $items = [
     '/home'  => "Персональный разбор ситуации",
 ];
 
+$is_shown = promo_banner_state();
 ?>
 <div
     class='flex h-full flex-1 items-start flex-col gap-8 rounded-xl p-4'>
-    <div>
-        <?= $hive->get('admin.this_is_the_dashboard_page') ?>
-    </div>
+    <section>
+        <h1 class='mb-[1em] font-extrabold text-xl'>Новогодний баннер: <?= $is_shown ? 'активен' : 'скрыт' ?></h1>
 
-    <form action="<?= $hive->alias('game_links') ?>" method="post">
-        <input type="hidden" name="_method" value="put">
-        <?= csrf() ?>
-        <ul class='grid gap-4'>
-            <?php foreach ($map as $from => $to) : ?>
-                <li class='flex items-center justify-center gap-8'>
-                    <input type="hidden" name="from:<?= $from ?>" id="from:<?= $from ?>" value="<?= $from ?>">
-                    <p class='text-left min-w-60'><?= $items[$from] ?></p>
+        <form action="<?= $hive->alias('promo_banner') ?>" method="post">
+            <?= csrf() ?>
+            <input type="hidden" name="_method" value="put">
+            <input type="hidden" name="shown" value="<?= $is_shown ? "false" : "true" ?>">
 
-                    <span>-></span>
+            <?= component('admin/ui/auth-button', [
+                'slot' => $is_shown ? "Скрыть" : "Показать"
+            ]) ?>
+        </form>
+    </section>
 
-                    <select name="to:<?= $from ?>" id="to:<?= $from ?>">
-                        <?php foreach ($items as $route => $label) : ?>
-                            <option <?= $to === $route ? 'selected' : '' ?> value="<?= $route ?>"><?= $label ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </li>
+    <section>
+        <h2 class='mb-[1.5em] font-extrabold text-xl'>Редактирование порядка игр</h2>
 
-            <?php endforeach; ?>
-        </ul>
-        <?= component('admin/ui/auth-button', [
-            'class' => 'mt-8',
-            'slot' => $hive->get("admin.save")
-        ]) ?>
-    </form>
+        <form action="<?= $hive->alias('game_links') ?>" method="post">
+            <input type="hidden" name="_method" value="put">
+            <?= csrf() ?>
+            <ul class='grid gap-4'>
+                <?php foreach ($map as $from => $to) : ?>
+                    <li class='flex items-center justify-center gap-8'>
+                        <input type="hidden" name="from:<?= $from ?>" id="from:<?= $from ?>" value="<?= $from ?>">
+                        <p class='text-left min-w-60'><?= $items[$from] ?></p>
 
+                        <span>-></span>
+
+                        <select name="to:<?= $from ?>" id="to:<?= $from ?>">
+                            <?php foreach ($items as $route => $label) : ?>
+                                <option <?= $to === $route ? 'selected' : '' ?> value="<?= $route ?>"><?= $label ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </li>
+
+                <?php endforeach; ?>
+            </ul>
+            <?= component('admin/ui/auth-button', [
+                'class' => 'mt-8',
+                'slot' => $hive->get("admin.save")
+            ]) ?>
+        </form>
+    </section>
 </div>
 
 <?php end_slot(); ?>

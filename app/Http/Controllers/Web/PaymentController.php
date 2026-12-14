@@ -49,7 +49,7 @@ class PaymentController extends Controller
                 'products' => [
                     [
                         'name' => "{$hive->get("web.тариф")} " . mb_convert_case(PlanSlug::from($slug)->label(), MB_CASE_TITLE, 'UTF-8') . '"',
-                        'price' => (string) $plan->price,
+                        'price' => (string) $plan->discountable_price,
                         'quantity' => '1',
                     ]
                 ]
