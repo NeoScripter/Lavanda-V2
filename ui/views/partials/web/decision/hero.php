@@ -14,12 +14,7 @@
             </div>
         </div>
 
-        <div class='flex flex-col gap-12 sm:flex-row items-start sm:gap-16 sm:justify-between'>
-            <?= component('web/ui/button', [
-                'variant' => 'primary',
-                'slot' => $hive->get("web.открыть_доступ"),
-                'class' => 'lg:hidden',
-            ]) ?>
+        <div class='flex flex-col mt-12 sm:flex-row items-start lg:mt-0 sm:justify-between'>
             <?= component('shared/ui/image', [
                 'sizes'    => 'mb|tb',
                 'alt' => 'some white drawing',
