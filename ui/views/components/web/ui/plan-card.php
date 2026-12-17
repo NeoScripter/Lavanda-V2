@@ -21,7 +21,14 @@ extract(component_props(
         <p class='font-bold text-base! mb-[0.5em]'><?= $item['headline'] ?></p>
         <p class='text-base!'><?= $item['description'] ?></p>
     </div>
-    <p class='text-primary font-medium text-center text-lg md:text-xl xl:text-2xl mt-auto'><?= $item['price'] ?>₽</p>
+    <div class='text-primary font-medium text-center text-lg md:text-xl xl:text-2xl mt-auto'>
+
+        <?php if ($item['discountable_price'] !== $item['price']) : ?>
+            <?= component('web/ui/crossed-line', ['line' => $item['price']]) ?>
+        <?php endif; ?>
+
+        <p><?= $item['discountable_price'] ?>₽</p>
+    </div>
 
     <?php if (! empty($button)) : ?>
         <?= $button ?>

@@ -30,7 +30,8 @@
     --color-background: oklch(0.9 0.022 286);
     --color-background-muted: oklch(0.92 0.017 290);
     --color-foreground: oklch(0.42 0 90);
-    --rounded-primary: calc(sign(100cqi - 100%) * 2rem);
+    /* --rounded-primary: calc(sign(100cqi - 100%) * 2rem); */
+    --rounded-primary: 0rem;
 
     --shadow-primary: 0 3px 12px #0000003b, 0 3px 12px #00000029;
     --shadow-accent: 0 6px 12px #0000003b, 0 10px 40px #00000030;
@@ -100,6 +101,7 @@ h4 {
     @media (min-width: 48rem) {
         --px-lg: 2.25rem;
         --spacing-y: 6.25rem;
+        --rounded-primary: 2rem;
     }
     @media (min-width: 64rem) {
         --px-lg: 2.25rem;
@@ -842,7 +844,8 @@ li[cmp-card].accent {
     transform: translateY(0%);
 }
 
-[cmp-rune-meaning],[cmp-card-meaning] {
+[cmp-rune-meaning],
+[cmp-card-meaning] {
     display: none;
 }
 
@@ -864,4 +867,3 @@ main:has([data-num-rounds='3'][aria-selected='true']) [cmp-card-meaning='3'] {
 main:has([data-num-rounds='5'][aria-selected='true']) [cmp-card-meaning='5'] {
     display: block;
 }
-

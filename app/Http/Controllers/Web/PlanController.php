@@ -30,7 +30,12 @@ class PlanController extends Controller
         foreach ($plans as $plan) {
             $items[] = array_merge(
                 $data[$plan['slug']],
-                ['name' => PlanSlug::from($plan['slug'])->label(), 'price' => $plan->discountable_price, 'slug' => $plan['slug']]
+                [
+                    'name' => PlanSlug::from($plan['slug'])->label(),
+                    'price' => $plan->price,
+                    'discountable_price' => $plan->discountable_price,
+                    'slug' => $plan['slug']
+                ]
             );
         }
 
@@ -51,7 +56,12 @@ class PlanController extends Controller
 
         $item = array_merge(
             $data[$plan['slug']],
-            ['name' => PlanSlug::from($plan['slug'])->label(), 'price' => $plan->discountable_price, 'slug' => $plan['slug']]
+            [
+                'name' => PlanSlug::from($plan['slug'])->label(),
+                'price' => $plan->price,
+                'discountable_price' => $plan->discountable_price,
+                'slug' => $plan['slug']
+            ]
         );
 
         $hive->set('SESSION.' . SessionKey::LAST_SELECTED_PLAN->value, $slug);
