@@ -95,6 +95,10 @@ $nav_links = [
                 'url' => $hive->alias('faqs'),
                 'label' => $hive->get("web.часто_задаваемые_вопросы")
             ],
+            [
+                'url' => '/architype',
+                'label' => "Определить свой архитип"
+            ],
         ]
     ],
     [

@@ -4,7 +4,7 @@ use DB\SQL;
 
 require __DIR__ . '/vendor/autoload.php';
 
-$hive = Base::instance();
+$hive = \Base::instance();
 
 define('APP_DIR', __DIR__);
 define('WEBROOT', APP_DIR . '/public/');
